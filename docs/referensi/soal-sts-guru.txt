@@ -1,0 +1,35 @@
+SOAL PENILAIAN SUMATIF TENGAH SEMESTER
+TAHUN AJARAN 2026/2027
+Nama Sekolah : SMK Wikrama Bogor
+Bentuk Soal : PROJEK
+Mata Pelajaran : Rekayasa Perangkat Lunak
+Jumlah Soal : 1
+Kelas : XI
+Alokasi Waktu : 7 Hari (tidak terjadwal)
+
+Instruksi:
+- Proyek terkait dengan hal-hal yang kaitannya dengan sekolah baik itu bisa digunakan di SMA/SMK/SMP
+- Target minimal sudah selesai dokumentasi proyek
+- Format dokumentasi proyek dapat diakses pada laman : https://wiggly-library-a46.notion.site/Dokumentasi-Produk-7c2a6409d5804992ac5b370425c700f8?pvs=143
+- Tambahan poin apabila proyek sudah mulai mengerjakan dan selesai poin terkait:
+  - View (Home Page)
+  - Register/Seeder
+  - Authentication/Login
+  - Authorization/Middleware
+  - CRUD Data Master (tanpa relasi)
+- Pengumpulan hasil pada Google Formulir : https://forms.gle/BBdKkmD29zsiHzR59
+
+Rubrik Penilaian:
+- Dokumentasi Produk:
+  - Highlight, Background, Problem Statement, Objective (5)
+  - Tech Proposal: DFD, ERD, Data Type (20)
+  - User and Data Flow (15)
+  - Stories, Data Source, Form Validation (18)
+  - Mampu merepresentasikan desain halaman web dengan memperhatikan komponen UI dan UX (20)
+- Migration, Model, Controller (5)
+- Blade (2)
+- Authentication (2)
+- Authorization (2)
+- Seeder (2)
+- CRUD Master (2)
+- TOTAL Nilai Maksimal: 93

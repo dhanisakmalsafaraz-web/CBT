@@ -1,0 +1,611 @@
+[
+  {
+    "id": "01-home",
+    "judul": "Halaman Awal (Home)",
+    "url": "/",
+    "fileName": "01-home.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Navigasi Masuk dan Daftar",
+        "posisi": "bottom-left",
+        "x": 923,
+        "y": 10,
+        "w": 299,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Daftar Akun Siswa dan Masuk",
+        "posisi": "bottom-right",
+        "x": 58,
+        "y": 593,
+        "w": 639,
+        "h": 52
+      },
+      {
+        "nomor": 3,
+        "label": "Panel Log hari ini dari database",
+        "posisi": "top-left",
+        "x": 733,
+        "y": 135,
+        "w": 489,
+        "h": 519
+      }
+    ]
+  },
+  {
+    "id": "02-register",
+    "judul": "Halaman Register Siswa",
+    "url": "/register",
+    "fileName": "02-register.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Isian identitas siswa (Nama, NIS, Kelas, Jurusan, Angkatan)",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 298,
+        "w": 224,
+        "h": 52
+      },
+      {
+        "nomor": 2,
+        "label": "Email, nomor HP, dan kata sandi",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 465,
+        "w": 224,
+        "h": 52
+      },
+      {
+        "nomor": 3,
+        "label": "Tombol Buat Akun Siswa",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 605,
+        "w": 452,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "id": "03-login",
+    "judul": "Halaman Login Pengguna",
+    "url": "/login",
+    "fileName": "03-login.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Input Email pengguna",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 257,
+        "w": 452,
+        "h": 52
+      },
+      {
+        "nomor": 2,
+        "label": "Input Kata sandi",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 340,
+        "w": 452,
+        "h": 52
+      },
+      {
+        "nomor": 3,
+        "label": "Tombol Masuk ke Panel",
+        "posisi": "top-right",
+        "x": 734,
+        "y": 438,
+        "w": 452,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "id": "04-admin-dashboard",
+    "judul": "Dashboard Admin Hubin",
+    "url": "/admin",
+    "fileName": "04-admin-dashboard.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Strip empat angka statistik utama",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 149
+      },
+      {
+        "nomor": 2,
+        "label": "Grafik kehadiran 14 hari dan sebaran DUDI",
+        "posisi": "top-right",
+        "x": 262,
+        "y": 297,
+        "w": 988,
+        "h": 386
+      },
+      {
+        "nomor": 3,
+        "label": "Menu sidebar admin dan tombol Keluar di bawah",
+        "posisi": "top-right",
+        "x": 10,
+        "y": 734,
+        "w": 211,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "id": "05-admin-jurusans",
+    "judul": "Admin: Data Master Jurusan",
+    "url": "/admin/jurusans",
+    "fileName": "05-admin-jurusans.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Tambah Jurusan",
+        "posisi": "bottom-left",
+        "x": 1089,
+        "y": 55,
+        "w": 161,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Kotak pencarian instan DataTables",
+        "posisi": "bottom-left",
+        "x": 1001,
+        "y": 174,
+        "w": 224,
+        "h": 43
+      },
+      {
+        "nomor": 3,
+        "label": "Tombol Ubah dan Hapus data jurusan",
+        "posisi": "top-left",
+        "x": 1024,
+        "y": 266,
+        "w": 191,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "id": "06-admin-dudis",
+    "judul": "Admin: Data Mitra DUDI",
+    "url": "/admin/dudis",
+    "fileName": "06-admin-dudis.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Bar filter pencarian, jurusan, dan status",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 114
+      },
+      {
+        "nomor": 2,
+        "label": "Header kolom dapat diklik untuk sorting",
+        "posisi": "bottom-left",
+        "x": 263,
+        "y": 255,
+        "w": 337,
+        "h": 59
+      },
+      {
+        "nomor": 3,
+        "label": "Tombol QR, Ubah, dan Hapus",
+        "posisi": "top-left",
+        "x": 982,
+        "y": 316,
+        "w": 251,
+        "h": 92
+      }
+    ]
+  },
+  {
+    "id": "07-admin-qr",
+    "judul": "Admin: QR Absensi Harian DUDI",
+    "url": "/admin/dudis/1/qr",
+    "fileName": "07-admin-qr.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Cetak QR",
+        "posisi": "bottom-left",
+        "x": 1049,
+        "y": 55,
+        "w": 120,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Kode QR harian khusus DUDI",
+        "posisi": "top-right",
+        "x": 609,
+        "y": 264,
+        "w": 294,
+        "h": 294
+      }
+    ]
+  },
+  {
+    "id": "08-admin-penempatans",
+    "judul": "Admin: Persetujuan Penempatan PKL",
+    "url": "/admin/penempatans?status=diajukan",
+    "fileName": "08-admin-penempatans.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Filter status dan kata kunci pengajuan",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 114
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Setujui dan Tolak pengajuan siswa",
+        "posisi": "top-left",
+        "x": 1116,
+        "y": 302,
+        "w": 133,
+        "h": 121
+      }
+    ]
+  },
+  {
+    "id": "09-admin-absensis",
+    "judul": "Admin: Monitoring Absensi & Export Excel",
+    "url": "/admin/absensis",
+    "fileName": "09-admin-absensis.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Export Excel sesuai filter aktif",
+        "posisi": "bottom-left",
+        "x": 1112,
+        "y": 55,
+        "w": 138,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Filter tanggal, jurusan, DUDI, dan status",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 163
+      }
+    ]
+  },
+  {
+    "id": "10-admin-jurnals",
+    "judul": "Admin: Monitoring Jurnal & Export PDF",
+    "url": "/admin/jurnals",
+    "fileName": "10-admin-jurnals.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Filter tanggal, jurusan, DUDI, dan status jurnal",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 163
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Detail dan unduh laporan PDF per siswa",
+        "posisi": "top-left",
+        "x": 1100,
+        "y": 366,
+        "w": 133,
+        "h": 92
+      }
+    ]
+  },
+  {
+    "id": "11-pembimbing-dashboard",
+    "judul": "Dashboard Guru Pembimbing",
+    "url": "/pembimbing",
+    "fileName": "11-pembimbing-dashboard.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Ringkasan jumlah siswa bimbingan, jurnal menunggu, dan kunjungan",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 149
+      },
+      {
+        "nomor": 2,
+        "label": "Grafik status jurnal dan rekap kehadiran bimbingan",
+        "posisi": "top-right",
+        "x": 262,
+        "y": 297,
+        "w": 988,
+        "h": 386
+      }
+    ]
+  },
+  {
+    "id": "12-pembimbing-siswa",
+    "judul": "Pembimbing: Daftar Siswa Bimbingan",
+    "url": "/pembimbing/siswa",
+    "fileName": "12-pembimbing-siswa.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Isi atau Ubah Nilai Akhir dan Export PDF",
+        "posisi": "top-left",
+        "x": 1072,
+        "y": 316,
+        "w": 161,
+        "h": 92
+      }
+    ]
+  },
+  {
+    "id": "13-pembimbing-nilai",
+    "judul": "Pembimbing: Form Penilaian Akhir PKL",
+    "url": "/pembimbing/penilaians/2",
+    "fileName": "13-pembimbing-nilai.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Empat kolom nilai aspek (0-100)",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 263,
+        "w": 682,
+        "h": 195
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Simpan Nilai Akhir",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 645,
+        "w": 160,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "id": "14-pembimbing-jurnals",
+    "judul": "Pembimbing: Verifikasi Jurnal Siswa",
+    "url": "/pembimbing/jurnals?status=diajukan",
+    "fileName": "14-pembimbing-jurnals.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Filter tanggal dan status jurnal",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 115
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Setujui dan Minta Revisi beserta catatan",
+        "posisi": "top-left",
+        "x": 1087,
+        "y": 304,
+        "w": 162,
+        "h": 121
+      }
+    ]
+  },
+  {
+    "id": "15-pembimbing-kunjungans",
+    "judul": "Pembimbing: Catatan Kunjungan DUDI",
+    "url": "/pembimbing/kunjungans",
+    "fileName": "15-pembimbing-kunjungans.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Tambah Kunjungan",
+        "posisi": "bottom-left",
+        "x": 1076,
+        "y": 55,
+        "w": 174,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Ubah dan Hapus catatan kunjungan",
+        "posisi": "top-left",
+        "x": 1106,
+        "y": 199,
+        "w": 127,
+        "h": 92
+      }
+    ]
+  },
+  {
+    "id": "16-siswa-dashboard",
+    "judul": "Dashboard Siswa PKL",
+    "url": "/siswa",
+    "fileName": "16-siswa-dashboard.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol cepat Scan QR Sekarang dan Tulis Jurnal",
+        "posisi": "bottom-left",
+        "x": 951,
+        "y": 55,
+        "w": 299,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Progres hari PKL dan kehadiran bulan ini",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 162
+      }
+    ]
+  },
+  {
+    "id": "18-siswa-absen",
+    "judul": "Siswa: Absen QR Harian & Izin/Sakit",
+    "url": "/siswa/absen",
+    "fileName": "18-siswa-absen.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol buka kamera Scan QR sekarang",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 344,
+        "w": 440,
+        "h": 52
+      },
+      {
+        "nomor": 2,
+        "label": "Input token QR harian dan tombol Kirim Token QR",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 396,
+        "w": 440,
+        "h": 149
+      },
+      {
+        "nomor": 3,
+        "label": "Form pengajuan Izin atau Sakit",
+        "posisi": "top-left",
+        "x": 760,
+        "y": 136,
+        "w": 490,
+        "h": 434
+      }
+    ]
+  },
+  {
+    "id": "19-siswa-jurnals",
+    "judul": "Siswa: Daftar Jurnal Harian",
+    "url": "/siswa/jurnals",
+    "fileName": "19-siswa-jurnals.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Tombol Tulis Jurnal baru",
+        "posisi": "bottom-left",
+        "x": 1119,
+        "y": 55,
+        "w": 131,
+        "h": 48
+      },
+      {
+        "nomor": 2,
+        "label": "Filter kata kunci dan status jurnal",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 114
+      },
+      {
+        "nomor": 3,
+        "label": "Tombol Lihat, Ajukan, Ubah, atau Hapus",
+        "posisi": "top-left",
+        "x": 1167,
+        "y": 316,
+        "w": 66,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "id": "20-siswa-jurnal-form",
+    "judul": "Siswa: Form Tulis Jurnal Harian",
+    "url": "/siswa/jurnals/create",
+    "fileName": "20-siswa-jurnal-form.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Input tanggal, uraian kegiatan, dan kendala",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 274,
+        "w": 722,
+        "h": 116
+      },
+      {
+        "nomor": 2,
+        "label": "Tombol Ajukan ke pembimbing atau Simpan draf",
+        "posisi": "top-right",
+        "x": 287,
+        "y": 546,
+        "w": 188,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "id": "17-siswa-penempatan",
+    "judul": "Siswa: Pengajuan Tempat PKL & Sisa Kuota",
+    "url": "/siswa/penempatan",
+    "fileName": "17-siswa-penempatan.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Form pengajuan DUDI tujuan dan periode PKL",
+        "posisi": "top-right",
+        "x": 262,
+        "y": 136,
+        "w": 792,
+        "h": 455
+      },
+      {
+        "nomor": 2,
+        "label": "Daftar DUDI sesuai jurusan dan sisa kuota",
+        "posisi": "top-left",
+        "x": 760,
+        "y": 603,
+        "w": 490,
+        "h": 274
+      }
+    ]
+  },
+  {
+    "id": "21-siswa-nilai",
+    "judul": "Siswa: Halaman Nilai Akhir PKL",
+    "url": "/siswa/nilai",
+    "fileName": "21-siswa-nilai.png",
+    "boxes": [
+      {
+        "nomor": 1,
+        "label": "Ringkasan nilai akhir dan predikat huruf",
+        "posisi": "bottom-right",
+        "x": 262,
+        "y": 136,
+        "w": 988,
+        "h": 149
+      },
+      {
+        "nomor": 2,
+        "label": "Rincian skor empat aspek penilaian dan catatan pembimbing",
+        "posisi": "top-right",
+        "x": 262,
+        "y": 297,
+        "w": 732,
+        "h": 434
+      }
+    ]
+  }
+]

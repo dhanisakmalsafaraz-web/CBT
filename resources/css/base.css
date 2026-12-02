@@ -1,0 +1,153 @@
+:root {
+    --kertas: #F6F3EC;
+    --permukaan: #FFFFFF;
+    --tinta: #15181C;
+    --tinta-redup: #626870;
+    --garis: #E2DDD1;
+    --aksen: #1F5A47;
+    --aksen-gelap: #174537;
+    --aksen-lembut: #E3EEE8;
+    --sinyal: #C8461B;
+    --sinyal-gelap: #A33714;
+    --sinyal-lembut: #F7E4DB;
+    --emas: #B7862B;
+    --emas-lembut: #F6EEDB;
+
+    --font-judul: 'Young Serif', Georgia, serif;
+    --font-teks: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --radius-kontrol: 6px;
+    --radius-panel: 10px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--kertas);
+    color: var(--tinta);
+    font-family: var(--font-teks);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--aksen);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--aksen-gelap);
+}
+
+:focus-visible {
+    outline: 2px solid var(--aksen);
+    outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-family: var(--font-judul);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--tinta);
+}
+
+p {
+    margin: 0;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.teks-redup {
+    color: var(--tinta-redup);
+}
+
+.teks-kecil {
+    font-size: 14px;
+}
+
+.teks-mikro {
+    font-size: 12px;
+}
+
+.rata-kanan {
+    text-align: right;
+}
+
+.wadah-publik {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.wadah-panel {
+    width: 100%;
+    max-width: 1360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.skip-tautan {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--tinta);
+    color: var(--kertas);
+    padding: 8px 16px;
+    border-radius: var(--radius-kontrol);
+    z-index: 1000;
+}
+
+.skip-tautan:focus {
+    left: 16px;
+}
+
+@media (max-width: 768px) {
+    .wadah-publik {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

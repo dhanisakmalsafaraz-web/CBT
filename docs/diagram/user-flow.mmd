@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Admin ["User Flow: Admin Hubin"]
+        A1["Login /login"] --> A2["Dashboard /admin (3 Grafik & Statistik)"]
+        A2 --> A3["CRUD Master Jurusan & DUDI"]
+        A3 --> A4["Cetak QR Harian DUDI"]
+        A2 --> A5["Setujui / Tolak Penempatan"]
+        A2 --> A6["Pantau Absensi & Export Excel"]
+        A2 --> A7["Pantau Jurnal & Export PDF"]
+        A2 --> A8["Lihat Rekap Nilai"]
+    end
+
+    subgraph Pembimbing ["User Flow: Guru Pembimbing"]
+        B1["Login /login"] --> B2["Dashboard /pembimbing (2 Grafik)"]
+        B2 --> B3["Daftar Siswa Bimbingan"]
+        B3 --> B4["Verifikasi Jurnal (Setujui/Revisi)"]
+        B3 --> B5["Catat Kunjungan DUDI"]
+        B3 --> B6["Isi Nilai Akhir & Cetak PDF"]
+    end
+
+    subgraph Siswa ["User Flow: Siswa PKL"]
+        C1["Register / Login"] --> C2["Dashboard /siswa"]
+        C2 --> C3["Ajukan Tempat PKL"]
+        C3 --> C4["Menunggu Persetujuan Admin"]
+        C4 --> C5["Scan QR Masuk & Pulang / Izin"]
+        C5 --> C6["Tulis & Ajukan Jurnal Harian"]
+        C6 --> C7["Lihat Nilai Akhir PKL"]
+    end

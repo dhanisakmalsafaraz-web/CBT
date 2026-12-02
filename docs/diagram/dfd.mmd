@@ -1,0 +1,66 @@
+%% DFD Level 0 (Context Diagram)
+flowchart LR
+    Siswa["Entitas: Siswa"]
+    Pembimbing["Entitas: Guru Pembimbing"]
+    Admin["Entitas: Admin Hubin"]
+    Sistem(["0.0 Sistem Informasi Logbook PKL"])
+
+    Siswa -->|"Registrasi, Pengajuan DUDI, Scan QR, Jurnal Harian"| Sistem
+    Sistem -->|"Status Penempatan, Rekap Absensi, Status Jurnal, Nilai Akhir"| Siswa
+
+    Pembimbing -->|"Verifikasi Jurnal, Catatan Kunjungan, Input Nilai Akhir"| Sistem
+    Sistem -->|"Daftar Bimbingan, Antrean Jurnal, Laporan PDF Siswa"| Pembimbing
+
+    Admin -->|"Data Jurusan, DUDI, Siswa, Pembimbing, Persetujuan PKL"| Sistem
+    Sistem -->|"QR Harian DUDI, Grafik Monitoring, Rekap Excel & PDF"| Admin
+
+---
+
+%% DFD Level 1 (Proses Utama)
+flowchart TD
+    Siswa2["Siswa"]
+    Pembimbing2["Pembimbing"]
+    Admin2["Admin Hubin"]
+
+    P1(["1.0 Autentikasi & Registrasi"])
+    P2(["2.0 Manajemen Master Data"])
+    P3(["3.0 Pengajuan & Persetujuan PKL"])
+    P4(["4.0 Absensi QR & Izin"])
+    P5(["5.0 Jurnal Harian & Verifikasi"])
+    P6(["6.0 Kunjungan, Penilaian & Laporan"])
+
+    D1[("D1 users, siswas, pembimbings")]
+    D2[("D2 jurusans, dudis")]
+    D3[("D3 penempatans")]
+    D4[("D4 qr_absensis, absensis")]
+    D5[("D5 jurnals")]
+    D6[("D6 kunjungans, penilaians")]
+
+    Siswa2 -->|"Daftar & Login"| P1
+    Admin2 -->|"Login"| P1
+    Pembimbing2 -->|"Login"| P1
+    P1 <--> D1
+
+    Admin2 -->|"CRUD Jurusan, DUDI, Siswa, Pembimbing"| P2
+    P2 <--> D1
+    P2 <--> D2
+
+    Siswa2 -->|"Ajukan DUDI"| P3
+    Admin2 -->|"Setujui / Tolak + Pilih Pembimbing"| P3
+    D2 -->|"Cek Kuota"| P3
+    P3 <--> D3
+
+    Admin2 -->|"Cetak QR Harian"| P4
+    Siswa2 -->|"Scan Token QR / Form Izin"| P4
+    D3 -->|"Cek DUDI Aktif"| P4
+    P4 <--> D4
+
+    Siswa2 -->|"Tulis & Ajukan Jurnal"| P5
+    Pembimbing2 -->|"Setujui / Minta Revisi"| P5
+    P5 <--> D5
+
+    Pembimbing2 -->|"Catat Kunjungan & Nilai"| P6
+    Admin2 -->|"Export Excel & PDF"| P6
+    D4 --> P6
+    D5 --> P6
+    P6 <--> D6

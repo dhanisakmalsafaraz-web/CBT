@@ -1,0 +1,67 @@
+%% Flowchart 1: Login dan Register
+flowchart TD
+    A(["Mulai"]) --> B{"Sudah punya akun?"}
+    B -- "Belum" --> C["Buka /register dan isi data siswa"]
+    C --> D["Validasi input & mulai DB Transaction"]
+    D --> E["Insert ke users dan siswas"]
+    E --> F["Login otomatis & masuk /siswa"]
+    B -- "Sudah" --> G["Buka /login, isi email & sandi"]
+    G --> H{"Auth::attempt berhasil?"}
+    H -- "Tidak" --> I["Tampilkan pesan error di form"]
+    I --> G
+    H -- "Ya" --> J{"Cek role user"}
+    J -- "admin" --> K["Arahkan ke /admin"]
+    J -- "pembimbing" --> L["Arahkan ke /pembimbing"]
+    J -- "siswa" --> F
+
+---
+
+%% Flowchart 2: Pengajuan dan Persetujuan Penempatan
+flowchart TD
+    P1(["Siswa buka /siswa/penempatan"]) --> P2{"Sudah ada pengajuan aktif?"}
+    P2 -- "Ya" --> P3["Tampilkan status pengajuan"]
+    P2 -- "Tidak" --> P4["Pilih DUDI sesuai jurusan & tanggal"]
+    P4 --> P5["Mulai DB Transaction & lockForUpdate baris DUDI"]
+    P5 --> P6{"Terisi < Kuota?"}
+    P6 -- "Tidak" --> P7["Rollback & tampilkan kuota penuh"]
+    P6 -- "Ya" --> P8["Simpan penempatans status diajukan & Commit"]
+    P8 --> P9["Admin buka /admin/penempatans"]
+    P9 --> P10{"Keputusan Admin"}
+    P10 -- "Tolak" --> P11["Simpan status ditolak + catatan"]
+    P10 -- "Setujui" --> P12["Lock DUDI, cek kuota, set pembimbing, status disetujui"]
+
+---
+
+%% Flowchart 3: Absen QR Harian
+flowchart TD
+    Q1(["Siswa buka /siswa/absen"]) --> Q2["Scan kamera atau isi token QR"]
+    Q2 --> Q3["Cari token pada qr_absensis sesuai DUDI siswa & hari ini"]
+    Q3 --> Q4{"Token valid & belum kedaluwarsa?"}
+    Q4 -- "Tidak" --> Q5["Tolak dengan pesan token tidak valid"]
+    Q4 -- "Ya" --> Q6{"Sudah ada absen masuk hari ini?"}
+    Q6 -- "Belum" --> Q7["Simpan absensis jam_masuk & status hadir"]
+    Q6 -- "Sudah" --> Q8{"Sudah lewat 60 menit & belum pulang?"}
+    Q8 -- "Belum" --> Q9["Tampilkan sisa menit tunggu"]
+    Q8 -- "Ya" --> Q10["Update jam_pulang"]
+
+---
+
+%% Flowchart 4: Jurnal sampai Verifikasi
+flowchart TD
+    J1(["Siswa tulis jurnal"]) --> J2{"Pilih simpan?"}
+    J2 -- "Simpan draf" --> J3["Status: draft (masih bisa diedit)"]
+    J2 -- "Ajukan" --> J4["Status: diajukan (terkunci untuk edit)"]
+    J4 --> J5["Pembimbing buka /pembimbing/jurnals"]
+    J5 --> J6{"Keputusan pembimbing"}
+    J6 -- "Minta Revisi" --> J7["Status: revisi + catatan pembimbing"]
+    J7 --> J1
+    J6 -- "Setujui" --> J8["Status: disetujui + timestamp verifikasi"]
+
+---
+
+%% Flowchart 5: Penilaian Akhir
+flowchart TD
+    N1(["Pembimbing buka nilai siswa"]) --> N2["Isi 4 aspek nilai (0-100) & catatan"]
+    N2 --> N3["Hitung rata-rata nilai_akhir & predikat A/B/C/D"]
+    N3 --> N4["DB Transaction: simpan penilaians & ubah penempatans menjadi selesai"]
+    N4 --> N5(["Siswa melihat nilai akhir di /siswa/nilai"])

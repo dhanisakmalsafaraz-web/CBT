@@ -1,0 +1,146 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        enum role
+        varchar no_hp
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    JURUSANS {
+        bigint id PK
+        varchar kode UK
+        varchar nama
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SISWAS {
+        bigint id PK
+        bigint user_id FK,UK
+        bigint jurusan_id FK
+        varchar nis UK
+        varchar kelas
+        smallint angkatan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PEMBIMBINGS {
+        bigint id PK
+        bigint user_id FK,UK
+        varchar nip UK
+        varchar bidang
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    DUDIS {
+        bigint id PK
+        varchar nama
+        varchar bidang
+        text alamat
+        varchar kota
+        varchar kontak_person
+        varchar no_telp
+        varchar email
+        bigint jurusan_id FK
+        int kuota
+        tinyint aktif
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PENEMPATANS {
+        bigint id PK
+        bigint siswa_id FK
+        bigint dudi_id FK
+        bigint pembimbing_id FK
+        date tanggal_mulai
+        date tanggal_selesai
+        enum status
+        text catatan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ABSENSIS {
+        bigint id PK
+        bigint penempatan_id FK
+        date tanggal
+        time jam_masuk
+        time jam_pulang
+        enum status
+        enum metode
+        text keterangan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    JURNALS {
+        bigint id PK
+        bigint penempatan_id FK
+        date tanggal
+        text kegiatan
+        text kendala
+        enum status
+        text catatan_pembimbing
+        timestamp diverifikasi_pada
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PENILAIANS {
+        bigint id PK
+        bigint penempatan_id FK,UK
+        bigint pembimbing_id FK
+        tinyint nilai_disiplin
+        tinyint nilai_kompetensi
+        tinyint nilai_komunikasi
+        tinyint nilai_tanggung_jawab
+        decimal nilai_akhir
+        enum predikat
+        text catatan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    QR_ABSENSIS {
+        bigint id PK
+        bigint dudi_id FK
+        date tanggal
+        varchar token UK
+        datetime berlaku_sampai
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    KUNJUNGANS {
+        bigint id PK
+        bigint penempatan_id FK
+        bigint pembimbing_id FK
+        date tanggal
+        text catatan
+        text tindak_lanjut
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USERS ||--o| SISWAS : "memiliki profil siswa"
+    USERS ||--o| PEMBIMBINGS : "memiliki profil pembimbing"
+    JURUSANS ||--o{ SISWAS : "membuka kelas"
+    JURUSANS ||--o{ DUDIS : "menerima jurusan"
+    SISWAS ||--o{ PENEMPATANS : "mengajukan"
+    DUDIS ||--o{ PENEMPATANS : "menampung"
+    PEMBIMBINGS ||--o{ PENEMPATANS : "membimbing"
+    DUDIS ||--o{ QR_ABSENSIS : "memiliki token harian"
+    PENEMPATANS ||--o{ ABSENSIS : "mencatat"
+    PENEMPATANS ||--o{ JURNALS : "memiliki"
+    PENEMPATANS ||--o{ KUNJUNGANS : "dikunjungi"
+    PENEMPATANS ||--o| PENILAIANS : "dinilai"
+    PEMBIMBINGS ||--o{ KUNJUNGANS : "melakukan"
+    PEMBIMBINGS ||--o{ PENILAIANS : "memberi"
